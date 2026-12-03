@@ -47,6 +47,7 @@ export interface BuildAppMenusOptions {
   showLineNumbers: boolean;
   showMenuBar: boolean;
   showPadding: boolean;
+  fileIcons: boolean;
   wrapLines: boolean;
 }
 
@@ -143,6 +144,7 @@ export function buildAppMenus({
   showLineNumbers,
   showMenuBar,
   showPadding,
+  fileIcons,
   wrapLines,
 }: BuildAppMenusOptions): AppMenus {
   const specs: Record<Exclude<MenuId, "extensions" | "commit">, MenuEntrySpec[]> = {
@@ -168,6 +170,7 @@ export function buildAppMenus({
       { commandId: "hunk.view.toggleFilesPane", label: "Files pane", checked: filesPaneVisible },
       { commandId: "hunk.view.toggleMenuBar", label: "Menu bar", checked: showMenuBar },
       { commandId: "hunk.view.togglePadding", label: "Review padding", checked: showPadding },
+      { commandId: "hunk.view.toggleFileIcons", label: "File icons", checked: fileIcons },
       SEPARATOR,
       { commandId: "hunk.view.openThemeSelector", label: "Themes…" },
       SEPARATOR,

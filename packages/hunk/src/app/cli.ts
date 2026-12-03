@@ -182,6 +182,8 @@ export const COMMON_REVIEW_OPTIONS = [
   { flag: "--no-transparent-bg", description: "paint Hunk surfaces with the active theme" },
   { flag: "--padding", description: "keep one-row top/bottom padding around the review" },
   { flag: "--no-padding", description: "remove vertical review padding but keep the side gutter" },
+  { flag: "--file-icons", description: "show Nerd Font file and folder icons" },
+  { flag: "--no-file-icons", description: "hide Nerd Font file and folder icons" },
   {
     flag: "--extension <path>",
     description: "load an extension entry file or directory (repeatable)",
@@ -714,6 +716,7 @@ function buildCommonOptions(
     agentNotes: resolveBooleanFlag(argv, "--agent-notes", "--no-agent-notes"),
     transparentBackground: resolveBooleanFlag(argv, "--transparent-bg", "--no-transparent-bg"),
     padding: resolveBooleanFlag(argv, "--padding", "--no-padding"),
+    fileIcons: resolveBooleanFlag(argv, "--file-icons", "--no-file-icons"),
     // Read straight from argv so the absence of the flag stays undefined rather than
     // becoming Commander's implicit `true` default for a negatable option.
     extensions: resolveBooleanFlag(argv, "--extensions", "--no-extensions"),
@@ -871,6 +874,7 @@ function renderCliHelp() {
     "  --agent-notes / --no-agent-notes        show or hide agent notes by default",
     "  --transparent-bg / --no-transparent-bg  let terminal background show through Hunk surfaces",
     "  --padding / --no-padding                add or remove the review's one-row vertical padding",
+    "  --file-icons / --no-file-icons          show or hide Nerd Font file and folder icons",
     "  --theme <theme>                         named theme override",
     "  --extension <path>                      load an extension entry file or directory (repeatable)",
     "  --no-extensions                         disable user extensions for this run",

@@ -3,6 +3,7 @@ import { memo } from "react";
 import { reviewFileChangeGlyph } from "../../../core/review/fileLabels";
 import type { ExtensionSidebarTheme } from "../../../extension-api/types";
 import { diffRailMarker } from "../../diff/rowStyle";
+import { fileIconCellWidth, iconForFile } from "../../lib/fileIcons";
 import { fileRowId } from "../../lib/ids";
 import {
   sidebarEntryStats,
@@ -42,25 +43,31 @@ function getFileStateIcon(
 /** Render one folder header in the navigation sidebar. */
 export function FileGroupHeader({
   entry,
+  fileIcons = false,
   paddingLeft = 1,
   textWidth,
   theme,
 }: {
   entry: FileGroupEntry;
+  fileIcons?: boolean;
   paddingLeft?: number;
   textWidth: number;
   theme: ExtensionSidebarTheme;
 }) {
+  const folderIcon = fileIcons ? iconForFile(entry.label, true) : null;
+  const iconWidth = folderIcon ? fileIconCellWidth(folderIcon) : 0;
   return (
     <box
       style={{
         width: "100%",
         height: 1,
         paddingLeft,
+        flexDirection: "row",
         backgroundColor: theme.panel,
       }}
     >
-      <text fg={theme.muted}>{fitText(entry.label, Math.max(1, textWidth))}</text>
+      {folderIcon ? <text fg={folderIcon.color}>{folderIcon.icon} </text> : null}
+      <text fg={theme.muted}>{fitText(entry.label, Math.max(1, textWidth - iconWidth))}</text>
     </box>
   );
 }
@@ -74,6 +81,7 @@ export function fileSidebarIndentWidth(depth: number, textWidth: number, reserve
 export function FileDirectoryRow({
   collapsed,
   entry,
+  fileIcons = false,
   onToggleDirectory,
   paddingLeft = 1,
   statsWidth = 0,
@@ -82,12 +90,15 @@ export function FileDirectoryRow({
 }: {
   collapsed: boolean;
   entry: FileDirectoryEntry;
+  fileIcons?: boolean;
   onToggleDirectory: (path: string) => void;
   paddingLeft?: number;
   statsWidth?: number;
   textWidth: number;
   theme: ExtensionSidebarTheme;
 }) {
+  const folderIcon = fileIcons ? iconForFile(entry.label, true) : null;
+  const iconWidth = folderIcon ? fileIconCellWidth(folderIcon) : 0;
   const statsSectionWidth = statsWidth > 0 ? statsWidth + 1 : 0;
   const countText = collapsed
     ? `${entry.descendantFileCount} ${entry.descendantFileCount === 1 ? "file" : "files"}`
@@ -97,9 +108,12 @@ export function FileDirectoryRow({
   const indentWidth = fileSidebarIndentWidth(
     entry.depth,
     textWidth,
-    disclosureWidth + trailingWidth + 1,
+    disclosureWidth + trailingWidth + iconWidth + 1,
   );
-  const labelWidth = Math.max(1, textWidth - 1 - disclosureWidth - trailingWidth - indentWidth);
+  const labelWidth = Math.max(
+    1,
+    textWidth - 1 - disclosureWidth - trailingWidth - iconWidth - indentWidth,
+  );
 
   return (
     <box
@@ -126,6 +140,7 @@ export function FileDirectoryRow({
         }}
       >
         <text fg={theme.muted}>{collapsed ? "› " : "⌄ "}</text>
+        {folderIcon ? <text fg={folderIcon.color}>{folderIcon.icon} </text> : null}
         <text fg={theme.muted}>{padText(fitText(entry.label, labelWidth), labelWidth)}</text>
         {countText && (
           <box
@@ -148,6 +163,7 @@ export function FileDirectoryRow({
 /** Render one file row in the navigation sidebar. */
 export const FileListItem = memo(function FileListItem({
   entry,
+  fileIcons = false,
   paddingLeft = 1,
   selected,
   statsWidth,
@@ -156,6 +172,7 @@ export const FileListItem = memo(function FileListItem({
   onSelectFile,
 }: {
   entry: FileListEntry;
+  fileIcons?: boolean;
   paddingLeft?: number;
   selected: boolean;
   statsWidth: number;
@@ -166,7 +183,8 @@ export const FileListItem = memo(function FileListItem({
   const rowBackground = selected ? theme.panelAlt : theme.panel;
   const stats = sidebarEntryStats(entry);
   const { icon, color } = getFileStateIcon(entry, theme);
-  const iconWidth = icon ? 2 : 0; // icon + space
+  const typeIcon = fileIcons ? iconForFile(entry.name) : null;
+  const iconWidth = (icon ? 2 : 0) + (typeIcon ? fileIconCellWidth(typeIcon) : 0); // glyphs + spaces
   const statsSectionWidth = statsWidth > 0 ? statsWidth + 1 : 0;
   const indentWidth = fileSidebarIndentWidth(
     entry.depth,
@@ -199,6 +217,7 @@ export const FileListItem = memo(function FileListItem({
         }}
       >
         {icon && <text fg={color}>{icon} </text>}
+        {typeIcon && <text fg={typeIcon.color}>{typeIcon.icon} </text>}
         <text fg={theme.text}>{padText(fitText(entry.name, nameWidth, "…"), nameWidth)}</text>
         {statsSectionWidth > 0 && (
           <box

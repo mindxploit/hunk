@@ -18,6 +18,7 @@ import type { ExtensionNotifySink, RegisteredPane } from "../../../extensions/ty
 import { createGuardedReviewNavigation } from "../../lib/extensionNavigation";
 import { toExtensionPaintTheme } from "../../lib/extensionPaintTheme";
 import type { AppTheme } from "../../themes";
+import { FileIconPreferenceProvider } from "./fileIconPreference";
 
 function describeError(error: unknown) {
   return error instanceof Error ? error.message || error.name : String(error);
@@ -96,6 +97,7 @@ export interface ExtensionPaneHostProps {
   height: number;
   currentLine: ExtensionCurrentLinePaint | null;
   showTopChrome?: boolean;
+  fileIcons?: boolean;
   keybindings: ExtensionPaneKeybindings;
   notify: ExtensionNotifySink;
   onCopyText?: (text: string) => boolean;
@@ -122,6 +124,7 @@ function ExtensionPaneHostView({
   height,
   currentLine,
   showTopChrome = false,
+  fileIcons = false,
   keybindings,
   notify,
   onCopyText,
@@ -230,7 +233,11 @@ function ExtensionPaneHostView({
     ? null
     : filesChrome
       ? box(<text fg={publicTheme.muted}>Files pane unavailable</text>)
-      : box(<FlexFileSidebar {...viewProps} />);
+      : box(
+          <FileIconPreferenceProvider enabled={fileIcons}>
+            <FlexFileSidebar {...viewProps} />
+          </FileIconPreferenceProvider>,
+        );
   return (
     <ExtensionPaneErrorBoundary
       registered={registered}
@@ -245,7 +252,11 @@ function ExtensionPaneHostView({
         onRenderFailure?.();
       }}
     >
-      {box(<View {...viewProps} />)}
+      {box(
+        <FileIconPreferenceProvider enabled={fileIcons}>
+          <View {...viewProps} />
+        </FileIconPreferenceProvider>,
+      )}
     </ExtensionPaneErrorBoundary>
   );
 }
@@ -269,6 +280,7 @@ export const ExtensionPaneHost = memo(
     previous.width === next.width &&
     previous.height === next.height &&
     previous.showTopChrome === next.showTopChrome &&
+    previous.fileIcons === next.fileIcons &&
     previous.keybindings === next.keybindings &&
     previous.onActivateSurface === next.onActivateSurface &&
     (!next.registered.pane.currentLine || previous.currentLine === next.currentLine),

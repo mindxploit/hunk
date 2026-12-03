@@ -22,6 +22,7 @@ export interface CurrentReviewViewOptions {
   showLineNumbers: boolean;
   showMenuBar: boolean;
   showPadding: boolean;
+  showFileIcons: boolean;
   wrapLines: boolean;
 }
 
@@ -59,6 +60,7 @@ export function withCurrentReviewViewOptions(
       lineNumbers: view.showLineNumbers,
       menuBar: view.showMenuBar,
       padding: view.showPadding,
+      fileIcons: view.showFileIcons,
       wrapLines: view.wrapLines,
     },
   };

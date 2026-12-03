@@ -23,6 +23,7 @@ function createTestPreferences(
     showHunkHeaders: true,
     showMenuBar: true,
     padding: true,
+    fileIcons: false,
     showAgentNotes: false,
     copyDecorations: false,
     cursorLine: "row",

@@ -85,6 +85,7 @@ describe("config persistence", () => {
         showHunkHeaders: false,
         showMenuBar: false,
         padding: true,
+        fileIcons: true,
         showAgentNotes: true,
         copyDecorations: true,
         cursorLine: "row",
@@ -103,6 +104,7 @@ describe("config persistence", () => {
         "hunk_headers = false",
         "menu_bar = false",
         "padding = true",
+        "file_icons = true",
         "agent_notes = true",
         "copy_decorations = true",
         'cursor_line = "row"',
@@ -143,6 +145,7 @@ describe("config persistence", () => {
       showHunkHeaders: false,
       showMenuBar: true,
       padding: true,
+      fileIcons: false,
       showAgentNotes: true,
       copyDecorations: false,
       cursorLine: "row",
@@ -916,6 +919,34 @@ describe("config resolution", () => {
     expect(defaulted.input.options.padding).toBe(true);
   });
 
+  test("accepts file_icons config, its nerd_font_icons alias, and CLI overrides", () => {
+    const home = createTempDir("hunk-config-home-");
+    mkdirSync(join(home, ".config", "hunk"), { recursive: true });
+    const configPath = join(home, ".config", "hunk", "config.toml");
+    const cwd = createTempDir("hunk-config-cwd-");
+
+    writeFileSync(configPath, "file_icons = true\n");
+    const configured = resolveConfiguredCliInput(
+      { kind: "vcs", staged: false, options: {} },
+      { cwd, env: { HOME: home } },
+    );
+
+    writeFileSync(configPath, "nerd_font_icons = true\n");
+    const aliased = resolveConfiguredCliInput(
+      { kind: "vcs", staged: false, options: {} },
+      { cwd, env: { HOME: home } },
+    );
+
+    const overridden = resolveConfiguredCliInput(
+      { kind: "vcs", staged: false, options: { fileIcons: false } },
+      { cwd, env: { HOME: home } },
+    );
+
+    expect(configured.input.options.fileIcons).toBe(true);
+    expect(aliased.input.options.fileIcons).toBe(true);
+    expect(overridden.input.options.fileIcons).toBe(false);
+  });
+
   test("loads global config from USERPROFILE when HOME is unavailable", () => {
     const profile = createTempDir("hunk-config-profile-");
     mkdirSync(join(profile, ".config", "hunk"), { recursive: true });
@@ -1247,6 +1278,7 @@ describe("config resolution", () => {
         "wheel_scroll_lines = 4",
         "wrap_lines = true",
         "menu_bar = false",
+        "file_icons = true",
         "sidebar = true",
         "hunk_headers = false",
         "agent_notes = true",
@@ -1281,6 +1313,7 @@ describe("config resolution", () => {
     expect(bootstrap.initialWrapLines).toBe(true);
     expect(bootstrap.initialShowMenuBar).toBe(false);
     expect(bootstrap.initialPadding).toBe(true);
+    expect(bootstrap.initialFileIcons).toBe(true);
     expect(bootstrap.initialSidebar).toBe(true);
     expect(bootstrap.initialShowHunkHeaders).toBe(false);
     expect(bootstrap.initialShowAgentNotes).toBe(true);

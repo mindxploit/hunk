@@ -69,6 +69,7 @@ export function useCurrentReviewRefreshController({
       view.showLineNumbers,
       view.showMenuBar,
       view.showPadding,
+      view.showFileIcons,
       view.themeId,
       view.wrapLines,
     ],

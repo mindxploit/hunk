@@ -1,9 +1,11 @@
 import type { DiffFile } from "../../../core/changeset/model";
 import { fileHeaderStats, fitFileHeaderLabel } from "../../lib/fileHeader";
+import { fileIconCellWidth, iconForFile } from "../../lib/fileIcons";
 import type { AppTheme } from "../../themes";
 
 interface DiffFileHeaderRowProps {
   file: DiffFile;
+  fileIcons?: boolean;
   headerLabelWidth: number;
   headerStatsWidth: number;
   theme: AppTheme;
@@ -13,13 +15,19 @@ interface DiffFileHeaderRowProps {
 /** Render one file header row in the review stream or sticky overlay. */
 export function DiffFileHeaderRow({
   file,
+  fileIcons = false,
   headerLabelWidth,
   headerStatsWidth,
   theme,
   onSelect,
 }: DiffFileHeaderRowProps) {
   const { additionsText, deletionsText } = fileHeaderStats(file);
-  const { filename, stateLabel } = fitFileHeaderLabel(file, headerLabelWidth);
+  const typeIcon = fileIcons ? iconForFile(file.path) : null;
+  const iconWidth = typeIcon ? fileIconCellWidth(typeIcon) : 0;
+  const { filename, stateLabel } = fitFileHeaderLabel(
+    file,
+    Math.max(0, headerLabelWidth - iconWidth),
+  );
 
   return (
     <box
@@ -37,6 +45,7 @@ export function DiffFileHeaderRow({
     >
       {/* Clicking the file header jumps the main stream selection without collapsing to a single-file view. */}
       <box style={{ flexDirection: "row" }}>
+        {typeIcon ? <text fg={typeIcon.color}>{typeIcon.icon} </text> : null}
         <text fg={theme.text}>{filename}</text>
         {stateLabel && <text fg={theme.muted}>{stateLabel}</text>}
       </box>

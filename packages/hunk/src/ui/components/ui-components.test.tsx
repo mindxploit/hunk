@@ -37,7 +37,9 @@ const { DiffPane, storedReviewNoteActions } = await import("./panes/DiffPane");
 const { MenuBar } = await import("./chrome/MenuBar");
 const { MenuDropdown } = await import("./chrome/MenuDropdown");
 const { DiffFileHeaderRow } = await import("./panes/DiffFileHeaderRow");
-const { FileDirectoryRow } = await import("./panes/FileListItem");
+const { FileDirectoryRow, FileGroupHeader, FileListItem } = await import("./panes/FileListItem");
+const { iconForFile } = await import("../lib/fileIcons");
+const { buildFlatSidebarEntries } = await import("../lib/files");
 const { DiffSectionBody } = await import("../diff/DiffSectionBody");
 const { measurePlannedRenderedRowHeight, measureRenderedRowHeight } =
   await import("../diff/codeRowLayout");
@@ -661,6 +663,111 @@ describe("UI components", () => {
     expect(statsIndex).toBeGreaterThanOrEqual(0);
     expect(firstLine[statsIndex + "+2 -1".length]).toBe(" ");
     expect(firstLine[statsIndex + "+2 -1".length + 1]).toBe(" ");
+  });
+
+  test("DiffFileHeaderRow can show a Nerd Font icon without displacing line counts", async () => {
+    const theme = resolveTheme("github-dark-default", null);
+    const file = createTestDiffFile(
+      "file-icons-header",
+      "src/ui/App.tsx",
+      lines("export const value = 1;"),
+      lines("export const value = 2;", "export const next = 3;"),
+    );
+    const frame = await captureFrame(
+      <DiffFileHeaderRow
+        file={file}
+        fileIcons={true}
+        headerLabelWidth={24}
+        headerStatsWidth={8}
+        theme={theme}
+      />,
+      48,
+      2,
+    );
+    const firstLine = frame.split("\n")[0] ?? "";
+
+    expect(firstLine).toContain(iconForFile(file.path).icon);
+    expect(firstLine).toContain("App.tsx");
+    expect(firstLine).toContain("+2 -1");
+  });
+
+  test("sidebar rows draw file and folder icons only when the host preference is enabled", async () => {
+    const theme = resolveTheme("github-dark-default", null);
+    const file = createTestDiffFile(
+      "file-icons-sidebar",
+      "src/ui/App.tsx",
+      "export const value = 1;\n",
+      "export const value = 2;\n",
+    );
+    const fileEntry = buildFlatSidebarEntries([file]).find((entry) => entry.kind === "file");
+    if (!fileEntry || fileEntry.kind !== "file") {
+      throw new Error("Expected a file sidebar entry.");
+    }
+
+    const fileIcon = iconForFile("App.tsx").icon;
+    const folderIcon = iconForFile("src/", true).icon;
+    const enabledFile = await captureFrame(
+      <FileListItem
+        entry={fileEntry}
+        fileIcons={true}
+        selected={false}
+        statsWidth={6}
+        textWidth={30}
+        theme={theme}
+        onSelectFile={() => {}}
+      />,
+      40,
+      1,
+    );
+    const disabledFile = await captureFrame(
+      <FileListItem
+        entry={fileEntry}
+        fileIcons={false}
+        selected={false}
+        statsWidth={6}
+        textWidth={30}
+        theme={theme}
+        onSelectFile={() => {}}
+      />,
+      40,
+      1,
+    );
+    const enabledDirectory = await captureFrame(
+      <FileDirectoryRow
+        collapsed={false}
+        entry={{
+          kind: "directory",
+          id: "directory:src",
+          path: "src",
+          label: "src/",
+          depth: 0,
+          descendantFileCount: 1,
+        }}
+        fileIcons={true}
+        onToggleDirectory={() => {}}
+        textWidth={30}
+        theme={theme}
+      />,
+      40,
+      1,
+    );
+    const enabledGroup = await captureFrame(
+      <FileGroupHeader
+        entry={{ kind: "group", id: "group:src", label: "src/" }}
+        fileIcons={true}
+        textWidth={30}
+        theme={theme}
+      />,
+      40,
+      1,
+    );
+
+    expect(enabledFile).toContain(fileIcon);
+    expect(disabledFile).not.toContain(fileIcon);
+    expect(enabledDirectory).toContain(folderIcon);
+    expect(enabledDirectory).toContain("src/");
+    expect(enabledGroup).toContain(folderIcon);
+    expect(enabledGroup).toContain("src/");
   });
 
   test("DiffRowView renders a clickable add-note affordance for a hovered diff row", async () => {

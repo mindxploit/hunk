@@ -513,6 +513,15 @@ const BUILTIN_COMMANDS = [
     closesMenu: true,
   },
   {
+    id: "hunk.view.toggleFileIcons",
+    title: "Toggle file icons",
+    category: "view",
+    defaultKeys: [],
+    locus: "client-local",
+    publicToExtensions: true,
+    closesMenu: true,
+  },
+  {
     id: "hunk.view.toggleHunkHeaders",
     title: "Toggle hunk headers",
     category: "view",

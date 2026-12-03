@@ -340,6 +340,7 @@ export const CONFIG_REFERENCE_GROUPS = {
     "hunk_headers",
     "menu_bar",
     "padding",
+    "file_icons",
     "animations",
     "sidebar",
     "transparent_background",

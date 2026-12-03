@@ -28,6 +28,7 @@ import { ThemeController } from "./theme/controller";
 import { availableThemes, resolveTheme } from "./themes";
 
 const { loadAppBootstrap } = await import("../core/changeset/loaders");
+const { iconForFile } = await import("./lib/fileIcons");
 const { TestAppHost: AppHost } = await import("../../../../test/helpers/app-host");
 
 const TEST_KEY_PAGE_UP = "\x1B[5~";
@@ -875,6 +876,45 @@ describe("App interactions", () => {
       expect(lines[1]![1]).toBe("─");
       expect(lines[2]!.trim()).toBe("");
       expect(lines[3]).toContain("scroll.ts");
+    } finally {
+      await act(async () => {
+        setup.renderer.destroy();
+      });
+    }
+  });
+
+  test("View menu toggles Nerd Font file icons", async () => {
+    const setup = await testRender(<AppHost bootstrap={createBootstrap()} />, {
+      width: 220,
+      height: 24,
+    });
+
+    const toggleFileIcons = async (expectedCheck: string) => {
+      await act(async () => setup.mockInput.pressKey("F10"));
+      await flush(setup);
+      await act(async () => setup.mockInput.pressArrow("right"));
+      await flush(setup);
+      for (let index = 0; index < 6; index += 1) {
+        await act(async () => setup.mockInput.pressArrow("down"));
+        await flush(setup);
+      }
+      expect(setup.captureCharFrame()).toContain(`${expectedCheck} File icons`);
+      await act(async () => setup.mockInput.pressEnter());
+      await flush(setup);
+    };
+
+    try {
+      await flush(setup);
+      const icon = iconForFile("alpha.ts").icon;
+      expect(setup.captureCharFrame()).not.toContain(icon);
+
+      await toggleFileIcons("[ ]");
+      const enabled = await waitForFrame(setup, (frame) => frame.includes(icon));
+      expect(enabled).toContain(icon);
+
+      await toggleFileIcons("[x]");
+      const disabled = await waitForFrame(setup, (frame) => !frame.includes(icon));
+      expect(disabled).not.toContain(icon);
     } finally {
       await act(async () => {
         setup.renderer.destroy();

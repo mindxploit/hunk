@@ -76,6 +76,8 @@ export interface CommonOptions {
   transparentBackground?: boolean;
   /** Remove the review stream's top/bottom breathing room; the side gutter stays. */
   padding?: boolean;
+  /** Show Nerd Font file and folder icons in the files pane and review headers. */
+  fileIcons?: boolean;
   colorMoved?: boolean;
   /** False only when `--no-extensions` disables user extension loading for this run. */
   extensions?: boolean;

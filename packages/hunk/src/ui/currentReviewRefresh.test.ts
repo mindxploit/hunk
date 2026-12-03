@@ -14,6 +14,7 @@ const currentView: CurrentReviewViewOptions = {
   showLineNumbers: false,
   showMenuBar: false,
   showPadding: false,
+  showFileIcons: false,
   wrapLines: true,
 };
 
@@ -37,6 +38,7 @@ describe("current review refresh descriptor", () => {
         lineNumbers: false,
         menuBar: false,
         padding: false,
+        fileIcons: false,
         wrapLines: true,
       },
     });

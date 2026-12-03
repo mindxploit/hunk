@@ -123,6 +123,7 @@ export const WEB_COMMAND_SUPPORT = {
     "Decides what a terminal copy includes; browser copies are native.",
   ),
   "hunk.view.togglePadding": terminalOnly("Review padding is a terminal layout preference."),
+  "hunk.view.toggleFileIcons": terminalOnly("Nerd Font file icons are drawn by the terminal UI."),
   "hunk.review.toggleHunkGap": IMPLEMENTED,
   "hunk.review.editSelectedFile": hostOnly("Opens $EDITOR on the host."),
   "hunk.review.previousHunk": IMPLEMENTED,

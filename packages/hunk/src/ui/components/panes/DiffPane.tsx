@@ -319,6 +319,7 @@ export function DiffPane({
   separatorWidth,
   pagerMode = false,
   padding = true,
+  fileIcons = false,
   scrollFocused = pagerMode,
   copyDecorations = false,
   screenTop = 0,
@@ -412,6 +413,8 @@ export function DiffPane({
   pagerMode?: boolean;
   /** Remove the review stream's top/bottom breathing room. */
   padding?: boolean;
+  /** Show Nerd Font file icons in pinned and in-stream file headers. */
+  fileIcons?: boolean;
   /** Give the scrollbox keyboard focus only while the host review owns input. */
   scrollFocused?: boolean;
   copyDecorations?: boolean;
@@ -2567,6 +2570,7 @@ export function DiffPane({
             >
               <DiffFileHeaderRow
                 file={pinnedHeaderFile}
+                fileIcons={fileIcons}
                 headerLabelWidth={headerLabelWidth}
                 headerStatsWidth={headerStatsWidth}
                 theme={theme}
@@ -2630,6 +2634,7 @@ export function DiffPane({
                         extensionLineHighlights={lineHighlights.get(file.id)}
                         file={file}
                         fileView={fileViewRenderPlans.get(file.id)?.fileView}
+                        fileIcons={fileIcons}
                         headerLabelWidth={headerLabelWidth}
                         headerStatsWidth={headerStatsWidth}
                         layout={layout}

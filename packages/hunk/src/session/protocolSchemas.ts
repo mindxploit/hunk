@@ -87,6 +87,7 @@ const commonOptionsSchema = z.strictObject({
   promptSaveViewPreferences: z.boolean().optional(),
   transparentBackground: z.boolean().optional(),
   padding: z.boolean().optional(),
+  fileIcons: z.boolean().optional(),
   colorMoved: z.boolean().optional(),
   extensions: z.boolean().optional(),
   extensionPaths: z.array(z.string()).optional(),

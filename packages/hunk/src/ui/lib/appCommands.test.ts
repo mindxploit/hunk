@@ -78,6 +78,7 @@ function createTestCommands(
     toggleLineWrap: record("toggleLineWrap"),
     toggleMenuBar: record("toggleMenuBar"),
     togglePadding: record("togglePadding"),
+    toggleFileIcons: record("toggleFileIcons"),
     toggleFilesPane: record("toggleFilesPane"),
     triggerEditSelectedFile: record("triggerEditSelectedFile"),
     triggerRefreshCurrentInput: record("triggerRefreshCurrentInput"),
@@ -323,6 +324,7 @@ describe("builtinCommandKeyDefaults", () => {
       "hunk.view.cursorLineOff",
       "hunk.view.cursorLineRow",
       "hunk.view.toggleCopyDecorations",
+      "hunk.view.toggleFileIcons",
       "hunk.view.togglePadding",
     ]);
   });
@@ -363,7 +365,8 @@ describe("executeAppCommand", () => {
     expect(executeAppCommand(commands, "hunk.app.quit")).toBe(true);
     // Unbound commands are reachable only this way, which is why menus use it.
     expect(executeAppCommand(commands, "hunk.app.openAgentSkill")).toBe(true);
-    expect(ran).toEqual(["requestQuit", "openAgentSkill"]);
+    expect(executeAppCommand(commands, "hunk.view.toggleFileIcons")).toBe(true);
+    expect(ran).toEqual(["requestQuit", "openAgentSkill", "toggleFileIcons"]);
   });
 
   test("executes compatibility aliases through their canonical commands", () => {
@@ -528,6 +531,7 @@ describe("command catalog parity", () => {
       showLineNumbers: true,
       showMenuBar: true,
       showPadding: true,
+      fileIcons: false,
       wrapLines: false,
     });
     const menuCommandIds = Object.values(menus)
@@ -562,6 +566,7 @@ describe("open in browser", () => {
       showLineNumbers: true,
       showMenuBar: true,
       showPadding: true,
+      fileIcons: false,
       wrapLines: false,
     });
     const fileMenuItem = menus.file?.find(

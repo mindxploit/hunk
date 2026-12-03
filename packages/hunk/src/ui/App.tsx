@@ -362,6 +362,7 @@ export function App({
   const [showHunkHeaders, setShowHunkHeaders] = useState(bootstrap.initialShowHunkHeaders ?? true);
   const [showMenuBar, setShowMenuBar] = useState(bootstrap.initialShowMenuBar ?? true);
   const [showPadding, setShowPadding] = useState(bootstrap.initialPadding ?? true);
+  const [fileIcons, setFileIcons] = useState(bootstrap.initialFileIcons ?? false);
   const [showHelp, setShowHelp] = useState(false);
   const [showAgentSkill, setShowAgentSkill] = useState(false);
   const feedbackEnabled = bootstrap.feedbackEnabled ?? true;
@@ -421,6 +422,7 @@ export function App({
       showHunkHeaders,
       showMenuBar,
       padding: showPadding,
+      fileIcons,
       showAgentNotes,
       copyDecorations,
       cursorLine,
@@ -428,6 +430,7 @@ export function App({
     [
       copyDecorations,
       cursorLine,
+      fileIcons,
       layoutMode,
       showAgentNotes,
       showHunkHeaders,
@@ -1193,6 +1196,13 @@ export function App({
     setShowPadding(nextPadding);
   };
 
+  /** Toggle Nerd Font file and folder icons without changing git status markers. */
+  const toggleFileIcons = () => {
+    const nextFileIcons = !currentViewPreferencesRef.current.fileIcons;
+    publishViewPreferenceChanges({ fileIcons: nextFileIcons });
+    setFileIcons(nextFileIcons);
+  };
+
   const { canRefreshCurrentInput, refreshCurrentInput, triggerRefreshCurrentInput } =
     useCurrentReviewRefreshController({
       input: bootstrap.input,
@@ -1209,6 +1219,7 @@ export function App({
         showLineNumbers,
         showMenuBar,
         showPadding,
+        showFileIcons: fileIcons,
         wrapLines,
       },
       watchRuntime,
@@ -1561,6 +1572,7 @@ export function App({
         toggleLineWrap,
         toggleMenuBar,
         togglePadding,
+        toggleFileIcons,
         toggleFilesPane,
         triggerEditSelectedFile,
         triggerRefreshCurrentInput,
@@ -1624,6 +1636,7 @@ export function App({
     showLineNumbers,
     showMenuBar,
     showPadding,
+    fileIcons,
     wrapLines,
   });
 
@@ -1740,6 +1753,7 @@ export function App({
           height={bounds.height}
           currentLine={pane.registered.pane.currentLine ? currentLinePaint : null}
           showTopChrome={showMenuBar}
+          fileIcons={fileIcons}
           keybindings={paneKeybindings}
           notify={(message, type) => extensions?.context.notify(message, type)}
           presentation={createExtensionPresentationControls(pane.registered.extensionId)}
@@ -1907,6 +1921,7 @@ export function App({
             lineHighlights={paintedLineHighlights}
             pagerMode={pagerMode}
             padding={showPadding}
+            fileIcons={fileIcons}
             scrollFocused={pagerMode && focusArea === "files"}
             screenTop={diffPaneScreenTop}
             showTopChrome={showMenuBar}

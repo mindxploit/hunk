@@ -53,6 +53,7 @@ function RefreshHarness({
       showLineNumbers: true,
       showMenuBar: true,
       showPadding: true,
+      showFileIcons: true,
       wrapLines: false,
     },
     watchRuntime,

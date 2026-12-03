@@ -26,6 +26,7 @@ interface DiffSectionProps {
   extensionLineHighlights?: readonly ValidatedLineHighlight[];
   file: DiffFile;
   fileView?: ResolvedFileViewLayout;
+  fileIcons?: boolean;
   headerLabelWidth: number;
   headerStatsWidth: number;
   layout: Exclude<LayoutMode, "auto">;
@@ -68,6 +69,7 @@ function DiffSectionComponent({
   extensionLineHighlights,
   file,
   fileView,
+  fileIcons = false,
   headerLabelWidth,
   headerStatsWidth,
   layout,
@@ -149,6 +151,7 @@ function DiffSectionComponent({
       {showHeader ? (
         <DiffFileHeaderRow
           file={file}
+          fileIcons={fileIcons}
           headerLabelWidth={headerLabelWidth}
           headerStatsWidth={headerStatsWidth}
           theme={theme}
@@ -231,6 +234,7 @@ export const DiffSection = memo(DiffSectionComponent, (previous, next) => {
     previous.extensionLineHighlights === next.extensionLineHighlights &&
     previous.file === next.file &&
     previous.fileView === next.fileView &&
+    previous.fileIcons === next.fileIcons &&
     previous.headerLabelWidth === next.headerLabelWidth &&
     previous.headerStatsWidth === next.headerStatsWidth &&
     previous.layout === next.layout &&

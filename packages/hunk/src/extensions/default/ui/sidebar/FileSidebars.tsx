@@ -22,6 +22,7 @@ import {
   FileGroupHeader,
   FileListItem,
 } from "../../../../ui/components/panes/FileListItem";
+import { useFileIconsEnabled } from "../../../../ui/components/panes/fileIconPreference";
 
 export type BuiltInSidebarProps = Omit<
   ExtensionPaneProps,
@@ -60,6 +61,7 @@ export function VirtualizedFileSidebarRows({
   theme,
   viewportHeight,
 }: VirtualizedFileSidebarRowsProps): ReactNode {
+  const fileIcons = useFileIconsEnabled();
   const fileEntries = entries.filter((entry) => entry.kind === "file");
   const statsWidth = Math.max(0, ...fileEntries.map((entry) => sidebarEntryStatsWidth(entry)));
   const renderWindow = useMemo(
@@ -93,6 +95,7 @@ export function VirtualizedFileSidebarRows({
             <FileGroupHeader
               key={entry.id}
               entry={entry}
+              fileIcons={fileIcons}
               paddingLeft={paddingLeft}
               textWidth={textWidth}
               theme={theme}
@@ -105,6 +108,7 @@ export function VirtualizedFileSidebarRows({
               key={entry.id}
               collapsed={collapsedDirectoryPaths?.has(entry.path) ?? false}
               entry={entry}
+              fileIcons={fileIcons}
               onToggleDirectory={onToggleDirectory ?? ignoreDirectoryToggle}
               paddingLeft={paddingLeft}
               statsWidth={statsWidth}
@@ -118,6 +122,7 @@ export function VirtualizedFileSidebarRows({
           <FileListItem
             key={entry.id}
             entry={entry}
+            fileIcons={fileIcons}
             paddingLeft={paddingLeft}
             selected={entry.id === selectedFileId}
             statsWidth={statsWidth}

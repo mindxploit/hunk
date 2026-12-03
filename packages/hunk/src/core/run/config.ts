@@ -94,6 +94,7 @@ export interface PersistedViewPreferences {
   showHunkHeaders: boolean;
   showMenuBar: boolean;
   padding: boolean;
+  fileIcons: boolean;
   showAgentNotes: boolean;
   copyDecorations: boolean;
   cursorLine: CursorLine;
@@ -111,6 +112,7 @@ const DEFAULT_VIEW_PREFERENCES: PersistedViewPreferences = {
   showHunkHeaders: true,
   showMenuBar: true,
   padding: true,
+  fileIcons: false,
   showAgentNotes: false,
   copyDecorations: false,
   cursorLine: "row",
@@ -128,6 +130,7 @@ export function persistedViewPreferencesFromOptions(
     showHunkHeaders: options.hunkHeaders ?? DEFAULT_VIEW_PREFERENCES.showHunkHeaders,
     showMenuBar: options.menuBar ?? DEFAULT_VIEW_PREFERENCES.showMenuBar,
     padding: options.padding ?? DEFAULT_VIEW_PREFERENCES.padding,
+    fileIcons: options.fileIcons ?? DEFAULT_VIEW_PREFERENCES.fileIcons,
     showAgentNotes: options.agentNotes ?? DEFAULT_VIEW_PREFERENCES.showAgentNotes,
     copyDecorations: options.copyDecorations ?? DEFAULT_VIEW_PREFERENCES.copyDecorations,
     cursorLine: options.cursorLine ?? DEFAULT_VIEW_PREFERENCES.cursorLine,
@@ -146,6 +149,7 @@ const PERSISTED_VIEW_PREFERENCE_KEYS: Array<{
   { configKey: "hunk_headers", value: (preferences) => preferences.showHunkHeaders },
   { configKey: "menu_bar", value: (preferences) => preferences.showMenuBar },
   { configKey: "padding", value: (preferences) => preferences.padding },
+  { configKey: "file_icons", value: (preferences) => preferences.fileIcons },
   { configKey: "agent_notes", value: (preferences) => preferences.showAgentNotes },
   { configKey: "copy_decorations", value: (preferences) => preferences.copyDecorations },
   { configKey: "cursor_line", value: (preferences) => preferences.cursorLine },
@@ -525,6 +529,17 @@ export const CONFIG_REFERENCE_OPTIONS: readonly ConfigReferenceOption[] = [
     runtimeDefault: DEFAULT_VIEW_PREFERENCES.padding,
     description:
       "Keep one-row top and bottom padding around the review stream. Set `false` to remove the vertical padding while keeping the one-column side gutter.",
+  },
+  {
+    key: "file_icons",
+    property: "fileIcons",
+    type: "boolean",
+    accepted: "`true` or `false`",
+    runtimeDefault: DEFAULT_VIEW_PREFERENCES.fileIcons,
+    description:
+      "Show Nerd Font file and folder icons in the files pane and review headers. Requires a Nerd Font-patched terminal font.",
+    aliases: [{ key: "nerd_font_icons", deprecated: true }],
+    runtimeKeys: ["file_icons", "nerd_font_icons"],
   },
   {
     key: "animations",
@@ -1200,6 +1215,7 @@ function mergeOptions(base: CommonOptions, overrides: CommonOptions): CommonOpti
     hunkHeaders: overrides.hunkHeaders ?? base.hunkHeaders,
     menuBar: overrides.menuBar ?? base.menuBar,
     padding: overrides.padding ?? base.padding,
+    fileIcons: overrides.fileIcons ?? base.fileIcons,
     animations: overrides.animations ?? base.animations,
     sidebar: overrides.sidebar ?? base.sidebar,
     agentNotes: overrides.agentNotes ?? base.agentNotes,
@@ -1532,6 +1548,7 @@ export function resolveConfiguredInput<Input extends ConfigurableInput>(
     hunkHeaders: resolvedOptions.hunkHeaders ?? DEFAULT_VIEW_PREFERENCES.showHunkHeaders,
     menuBar: resolvedOptions.menuBar ?? DEFAULT_VIEW_PREFERENCES.showMenuBar,
     padding: resolvedOptions.padding ?? DEFAULT_VIEW_PREFERENCES.padding,
+    fileIcons: resolvedOptions.fileIcons ?? DEFAULT_VIEW_PREFERENCES.fileIcons,
     animations: resolvedOptions.animations ?? true,
     sidebar: resolvedOptions.sidebar ?? "auto",
     agentNotes: resolvedOptions.agentNotes ?? DEFAULT_VIEW_PREFERENCES.showAgentNotes,

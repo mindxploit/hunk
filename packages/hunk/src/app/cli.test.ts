@@ -271,6 +271,14 @@ describe("parseCli", () => {
     expect(flush).toMatchObject({ kind: "vcs", options: { padding: false } });
   });
 
+  test("parses file icon toggles", async () => {
+    const shown = await parseCli(["bun", "hunk", "diff", "--file-icons"]);
+    const hidden = await parseCli(["bun", "hunk", "diff", "--no-file-icons"]);
+
+    expect(shown).toMatchObject({ kind: "vcs", options: { fileIcons: true } });
+    expect(hidden).toMatchObject({ kind: "vcs", options: { fileIcons: false } });
+  });
+
   test("parses sidebar toggles", async () => {
     const shown = await parseCli(["bun", "hunk", "diff", "--sidebar"]);
     const hidden = await parseCli(["bun", "hunk", "diff", "--no-sidebar"]);
@@ -299,6 +307,8 @@ describe("parseCli", () => {
       ["--no-transparent-bg", "transparentBackground"],
       ["--padding", "padding"],
       ["--no-padding", "padding"],
+      ["--file-icons", "fileIcons"],
+      ["--no-file-icons", "fileIcons"],
       ["--extensions", "extensions"],
       ["--no-extensions", "extensions"],
     ] as const;

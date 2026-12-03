@@ -25,6 +25,7 @@ const MENU_STATE: Omit<BuildAppMenusOptions, "commands" | "extensionCommands"> =
   showLineNumbers: true,
   showMenuBar: true,
   showPadding: true,
+  fileIcons: true,
   wrapLines: true,
 };
 
@@ -66,6 +67,7 @@ function createTestCommands(overrides: Partial<BuildAppCommandsOptions> = {}) {
     toggleLineWrap: noop,
     toggleMenuBar: noop,
     togglePadding: noop,
+    toggleFileIcons: record("toggleFileIcons"),
     toggleFilesPane: record("toggleFilesPane"),
     triggerEditSelectedFile: noop,
     triggerRefreshCurrentInput: noop,
@@ -141,6 +143,7 @@ describe("buildAppMenus", () => {
       "Unified view",
       "Menu bar",
       "Review padding",
+      "File icons",
       "Agent notes",
       "Line numbers",
       "Line wrapping",
@@ -193,6 +196,7 @@ describe("buildAppMenus", () => {
     const menus = buildAppMenus({ commands, ...MENU_STATE });
 
     entry(menus, "view", "Files pane").action();
+    entry(menus, "view", "File icons").action();
     entry(menus, "view", "Copy decorations").action();
     entry(menus, "agent", "Agent skill").action();
     entry(menus, "agent", "Next annotated file").action();
@@ -200,6 +204,7 @@ describe("buildAppMenus", () => {
 
     expect(ran).toEqual([
       "toggleFilesPane",
+      "toggleFileIcons",
       "toggleCopyDecorations",
       "openAgentSkill",
       "moveSelection:annotated-file,1",

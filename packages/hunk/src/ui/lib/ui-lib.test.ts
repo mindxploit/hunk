@@ -15,6 +15,7 @@ import {
 } from "../components/chrome/menu";
 import { createVisibleAgentNote } from "./agentAnnotations";
 import { buildAgentPopoverContent, resolveAgentPopoverPlacement } from "./agentPopover";
+import { fileIconCellWidth, iconForFile } from "./fileIcons";
 import {
   isEscapeKey,
   isSaveDraftNoteKey,
@@ -89,6 +90,17 @@ function createDiffFile(
 }
 
 describe("ui helpers", () => {
+  test("Nerd Font icons reserve their measured glyph cell plus one space", () => {
+    const fileIcon = iconForFile("App.tsx");
+    const folderIcon = iconForFile("src/", true);
+
+    expect(measureTextWidth(fileIcon.icon)).toBe(1);
+    expect(fileIconCellWidth(fileIcon)).toBe(2);
+    expect(measureTextWidth(folderIcon.icon)).toBe(1);
+    expect(fileIconCellWidth(folderIcon)).toBe(2);
+    expect(iconForFile("src/", true)).toEqual(iconForFile("unmatched-folder-name", true));
+  });
+
   test("buildMenuSpecs lays out the menus a session has", () => {
     const item: MenuEntry = { kind: "item", label: "One", action: () => {} };
     const specs = buildMenuSpecs({

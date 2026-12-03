@@ -209,6 +209,15 @@ Keep one-row top and bottom padding around the review stream. Set `false` to rem
 - **Accepted:** `true` or `false`
 - **Built-in default:** `true`
 
+#### `file_icons`
+
+Show Nerd Font file and folder icons in the files pane and review headers. Requires a Nerd Font-patched terminal font.
+
+- **Type:** boolean
+- **Accepted:** `true` or `false`
+- **Built-in default:** `false`
+- **Aliases:** `nerd_font_icons` (deprecated)
+
 #### `animations`
 
 Animate panes as they open and close.
