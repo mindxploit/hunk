@@ -229,15 +229,14 @@ function ExtensionPaneHostView({
       {children}
     </box>
   );
+  const wrapFileIcons = (children: ReactNode) => (
+    <FileIconPreferenceProvider enabled={fileIcons}>{children}</FileIconPreferenceProvider>
+  );
   const fallback = onRenderFailure
     ? null
     : filesChrome
       ? box(<text fg={publicTheme.muted}>Files pane unavailable</text>)
-      : box(
-          <FileIconPreferenceProvider enabled={fileIcons}>
-            <FlexFileSidebar {...viewProps} />
-          </FileIconPreferenceProvider>,
-        );
+      : box(wrapFileIcons(<FlexFileSidebar {...viewProps} />));
   return (
     <ExtensionPaneErrorBoundary
       registered={registered}
@@ -252,11 +251,7 @@ function ExtensionPaneHostView({
         onRenderFailure?.();
       }}
     >
-      {box(
-        <FileIconPreferenceProvider enabled={fileIcons}>
-          <View {...viewProps} />
-        </FileIconPreferenceProvider>,
-      )}
+      {box(wrapFileIcons(<View {...viewProps} />))}
     </ExtensionPaneErrorBoundary>
   );
 }
